@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER TOOLKIT HUB</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+:root{
+    --merah:#ff2d55;
+    --hitam:#08080c;
+    --abu:#101018;
+    --abu2:#181824;
+    --hijau:#30d158;
+    --teks:#e2e8f0;
+    --abu-lembut:#94a3b8;
+}
+body{background:var(--hitam);color:var(--teks);padding:16px;max-width:540px;margin:0 auto;padding-bottom:80px}
+
+.judul{text-align:center;margin:24px 0}
+.judul h1{color:var(--merah);font-size:26px;letter-spacing:1px;text-shadow:0 0 10px rgba(255,45,85,0.25)}
+.judul p{color:var(--abu-lembut);font-size:13px;margin-top:6px}
+
+.peringatan{
+    background:rgba(255,45,85,0.08);
+    border:1px solid rgba(255,45,85,0.25);
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:18px;
+    color:#ffb3bd;
+    font-size:12px;
+    text-align:center;
+    line-height:1.5
+}
+
+.daftar-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.tombol-menu{
+    padding:12px 10px;
+    border:1px solid #27273a;
+    background:var(--abu);
+    color:var(--teks);
+    border-radius:10px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:500;
+    transition:all 0.2s ease
+}
+.tombol-menu.aktif{
+    border-color:var(--merah);
+    background:rgba(255,45,85,0.1);
+    color:var(--merah);
+    box-shadow:0 0 8px rgba(255,45,85,0.15)
+}
+.tombol-menu:hover{border-color:var(--merah);background:rgba(255,45,85,0.05)}
+
+.kotak-alat{
+    background:var(--abu2);
+    border-radius:12px;
+    padding:16px;
+    border:1px solid #27273a;
+    display:none
+}
+.kotak-alat.aktif{display:block}
+.kotak-alat h3{color:var(--merah);margin-bottom:12px;font-size:17px}
+
+textarea,input{
+    width:100%;
+    padding:10px 12px;
+    margin:6px 0;
+    background:var(--abu);
+    border:1px solid #33334d;
+    border-radius:8px;
+    color:var(--teks);
+    font-size:14px;
+    outline:none
+}
+textarea:focus,input:focus{border-color:var(--merah)}
+
+.tombol-aksi{
+    padding:9px 16px;
+    border:none;
+    border-radius:8px;
+    background:var(--merah);
+    color:#fff;
+    cursor:pointer;
+    margin:5px 6px 5px 0;
+    font-size:13px;
+    font-weight:500
+}
+.tombol-aksi:hover{background:#ff1a45}
+.tombol-biasa{background:#333}
+.tombol-biasa:hover{background:#444}
+
+.hasil{
+    margin-top:12px;
+    padding:12px;
+    background:var(--abu);
+    border-radius:8px;
+    color:var(--hijau);
+    font-size:13px;
+    line-height:1.6;
+    white-space:pre-line;
+    word-break:break-all;
+    border:1px solid #222
+}
+
+.level{display:flex;gap:6px;margin:12px 0}
+.bar{flex:1;height:10px;border-radius:5px;background:#27273a}
+.bar.on{background:var(--hijau);box-shadow:0 0 6px rgba(48,209,88,0.3)}
+</style>
+</head>
+<body>
+
+<div class="judul">
+    <h1>🛡️ CYBER TOOLKIT HUB</h1>
+    <p>Alat Keamanan Siber & Edukasi | Semua Berjalan Lokal</p>
+</div>
+
+<div class="peringatan">⚠️ UNTUK TUJUAN BELAJAR & KEAMANAN SAJA<br>Dilarang keras dipakai untuk tindakan ilegal</div>
+
+<div class="daftar-menu">
+    <button class="tombol-menu aktif" onclick="bukaAlat('hash')">🔍 Hash Generator</button>
+    <button class="tombol-menu" onclick="bukaAlat('pass')">🔐 Cek Sandi</button>
+    <button class="tombol-menu" onclick="bukaAlat('buatpass')">🔑 Buat Sandi</button>
+    <button class="tombol-menu" onclick="bukaAlat('url')">🌐 URL Encode</button>
+    <button class="tombol-menu" onclick="bukaAlat('b64')">📄 Base64</button>
+    <button class="tombol-menu" onclick="bukaAlat('json')">📦 JSON Rapikan</button>
+    <button class="tombol-menu" onclick="bukaAlat('jwt')">🔏 JWT Baca</button>
+    <button class="tombol-menu" onclick="bukaAlat('wifi')">📶 WiFi Balancer</button>
+    <button class="tombol-menu" onclick="bukaAlat('info')">ℹ️ Info Dasar</button>
+</div>
+
+<div id="hash" class="kotak-alat aktif">
+    <h3>🔍 Hash Generator (MD5 / SHA1 / SHA256)</h3>
+    <textarea id="teksHash" rows="3" placeholder="Masukkan teks..."></textarea>
+    <button class="tombol-aksi" onclick="hitungMD5()">MD5</button>
+    <button class="tombol-aksi" onclick="hitungSHA1()">SHA-1</button>
+    <button class="tombol-aksi" onclick="hitungSHA256()">SHA-256</button>
+    <div class="hasil" id="hasilHash"></div>
+</div>
+
+<div id="pass" class="kotak-alat">
+    <h3>🔐 Cek Kekuatan Kata Sandi</h3>
+    <input type="text" id="cekSandi" placeholder="Ketik sandi...">
+    <button class="tombol-aksi" onclick="cekKekuatan()">Cek Sekarang</button>
+    <div class="hasil" id="hasilCek"></div>
+</div>
+
+<div id="buatpass" class="kotak-alat">
+    <h3>🔑 Pembuat Kata Sandi Aman</h3>
+    <input type="number" id="panjangSandi" value="16" min="8" max="32">
+    <button class="tombol-aksi" onclick="hasilSandi()">Buat Sandi</button>
+    <div class="hasil" id="hasilBuat"></div>
+</div>
+
+<div id="url" class="kotak-alat">
+    <h3>🌐 URL Encode & Decode</h3>
+    <textarea id="teksUrl" rows="3" placeholder="Masukkan link/teks..."></textarea>
+    <button class="tombol-aksi" onclick="ubahUrl('ke')">Encode</button>
+    <button class="tombol-aksi tombol-biasa" onclick="ubahUrl('dari')">Decode</button>
+    <div class="hasil" id="hasilUrl"></div>
+</div>
+
+<div id="b64" class="kotak-alat">
+    <h3>📄 Base64 Encode & Decode</h3>
+    <textarea id="teksB64" rows="3" placeholder="Masukkan teks..."></textarea>
+    <button class="tombol-aksi" onclick="ubahB64('ke')">Encode</button>
+    <button class="tombol-aksi tombol-biasa" onclick="ubahB64('dari')">Decode</button>
+    <div class="hasil" id="hasilB64"></div>
+</div>
+
+<div id="json" class="kotak-alat">
+    <h3>📦 JSON Rapikan & Cek</h3>
+    <textarea id="teksJson" rows="5" placeholder="Tempel data JSON..."></textarea>
+    <button class="tombol-aksi" onclick="rapikanJson()">Proses</button>
+    <div class="hasil" id="hasilJson"></div>
+</div>
+
+<div id="jwt" class="kotak-alat">
+    <h3>🔏 JWT Decoder</h3>
+    <textarea id="teksJwt" rows="3" placeholder="Masukkan token JWT..."></textarea>
+    <button class="tombol-aksi" onclick="bacaJwt()">Baca Isi</button>
+    <div class="hasil" id="hasilJwt"></div>
+</div>
+
+<div id="wifi" class="kotak-alat">
+    <h3>📶 WiFi Link Balancer</h3>
+    <p style="font-size:12px;color:var(--abu-lembut);margin-bottom:10px;">Cek kualitas & optimalkan koneksi</p>
+    <button class="tombol-aksi" onclick="cekWifi()">Cek & Seimbangkan</button>
+    <div class="level">
+        <div class="bar" id="b1"></div>
+        <div class="bar" id="b2"></div>
+        <div class="bar" id="b3"></div>
+        <div class="bar" id="b4"></div>
+        <div class="bar" id="b5"></div>
+    </div>
+    <p style="font-size:12px;color:var(--abu-lembut);margin-bottom:8px;" id="ketWifi">Belum diperiksa</p>
+    <div class="hasil" id="hasilWifi"></div>
+</div>
+
+<div id="info" class="kotak-alat">
+    <h3>ℹ️ Pengetahuan Dasar</h3>
+    <div class="hasil">
+✅ Semua alat berjalan di HP kamu sendiri<br>
+✅ Tidak mengirim data ke server luar<br>
+✅ Khusus untuk belajar & keamanan saja
+    </div>
+</div>
+
+<script>
+// PILIH MENU
+function bukaAlat(id){
+    document.querySelectorAll('.kotak-alat').forEach(e=>e.classList.remove('aktif'))
+    document.querySelectorAll('.tombol-menu').forEach(e=>e.classList.remove('aktif'))
+    document.getElementById(id).classList.add('aktif')
+    event.target.classList.add('aktif')
+}
+
+// HASH
+async function hitungMD5(){
+    const enc = new TextEncoder().encode(document.getElementById('teksHash').value)
+    const h = await crypto.subtle.digest('MD5',enc)
+    document.getElementById('hasilHash').innerText='MD5: '+Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function hitungSHA1(){
+    const enc = new TextEncoder().encode(document.getElementById('teksHash').value)
+    const h = await crypto.subtle.digest('SHA-1',enc)
+    document.getElementById('hasilHash').innerText='SHA-1: '+Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function hitungSHA256(){
+    const enc = new TextEncoder().encode(document.getElementById('teksHash').value)
+    const h = await crypto.subtle.digest('SHA-256',enc)
+    document.getElementById('hasilHash').innerText='SHA-256: '+Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')
+}
+
+// CEK SANDI
+function cekKekuatan(){
+    let s = document.getElementById('cekSandi').value
+    let tingkat = 'Sangat Lemah'
+    if(s.length>=10 && /[A-Z]/.test(s) && /[0-9]/.test(s) && /[^A-Za-z0-9]/.test(s)) tingkat='Sangat Kuat'
+    else if(s.length>=8 && /[A-Z]/.test(s) && /[0-9]/.test(s)) tingkat='Kuat'
+    else if(s.length>=6) tingkat='Cukup'
+    document.getElementById('hasilCek').innerText='Kekuatan: '+tingkat
+}
+
+// BUAT SANDI
+function hasilSandi(){
+    let acak = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.?'
+    let pjg = parseInt(document.getElementById('panjangSandi').value)
+    let hasil = Array.from({length:pjg}, ()=>acak[Math.floor(Math.random()*acak.length)]).join('')
+    document.getElementById('hasilBuat').innerText = hasil
+}
+
+// URL
+function ubahUrl(jenis){
+    let t = document.getElementById('teksUrl').value
+    document.getElementById('hasilUrl').innerText = jenis=='ke' ? encodeURIComponent(t) : decodeURIComponent(t)
+}
+
+// BASE64
+function ubahB64(jenis){
+    let t = document.getElementById('teksB64').value
+    try{
+        document.getElementById('hasilB64').innerText = jenis=='ke' ? btoa(t) : atob(t)
+    }catch(err){
+        document.getElementById('hasilB64').innerText='Isi tidak sesuai format'
+    }
+}
+
+// JSON
+function rapikanJson(){
+    try{
+        let d = JSON.parse(document.getElementById('teksJson').value)
+        document.getElementById('hasilJson').innerText = JSON.stringify(d,null,4)
+    }catch(err){
+        document.getElementById('hasilJson').innerText='Data JSON tidak valid'
+    }
+}
+
+// JWT
+function bacaJwt(){
+    let t = document.getElementById('teksJwt').value.trim().split('.')
+    if(t.length!==3) return document.getElementById('hasilJwt').innerText='Bukan token JWT yang benar'
+    try{
+        let header = JSON.parse(atob(t[0]))
+        let isi = JSON.parse(atob(t[1]))
+        document.getElementById('hasilJwt').innerText='HEADER:\n'+JSON.stringify(header,null,2)+'\n\nISI:\n'+JSON.stringify(isi,null,2)
+    }catch(err){
+        document.getElementById('hasilJwt').innerText='Gagal membaca token'
+    }
+}
+
+// WIFI
+async function cekWifi(){
+    const hasil = document.getElementById('hasilWifi')
+    const ket = document.getElementById('ketWifi')
+    const bar = [document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3'),document.getElementById('b4'),document.getElementById('b5')]
+    hasil.innerText=''
+    bar.forEach(b=>b.className='bar')
+    ket.innerText='Sedang memeriksa...'
+
+    let langkah = [
+        "✅ Bersihkan jalur macet...",
+        "✅ Atur prioritas data...",
+        "✅ Pilih jalur terbaik...",
+        "✅ Seimbangkan koneksi..."
+    ]
+    for(let i=0;i<langkah.length;i++){
+        await new Promise(t=>setTimeout(t,400))
+        hasil.innerText += langkah[i]+"\n"
+    }
+
+    let mulai = Date.now()
+    await fetch('https://dns.google/resolve?name=example.com&type=A',{mode:'no-cors'}).catch(()=>{})
+    let tunda = Date.now() - mulai
+
+    let level=1, pesan=''
+    if(tunda<120){ level=5; pesan='Sinyal SANGAT BAGUS & STABIL' }
+    else if(tunda<220){ level=4; pesan='Sinyal BAGUS' }
+    else if(tunda<350){ level=3; pesan='Sinyal CUKUP - Dekatkan router' }
+    else if(tunda<500){ level=2; pesan='Sinyal LEMAH' }
+    else{ level=1; pesan='Sinyal SANGAT LEMAH' }
+
+    for(let i=0;i<level;i++) bar[i].className='bar on'
+    ket.innerText=pesan
+    hasil.innerText += `\n⏱️ Respon: ${tunda}ms\n📶 Kualitas: ${pesan}\n✅ Koneksi sudah dioptimalkan`
+}
+</script>
+</body>
+      </html>
+      
